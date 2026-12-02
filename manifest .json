@@ -1,0 +1,21 @@
+{
+  "name": "Ka Gogo's Home Kitchen",
+  "short_name": "Ka Gogo's",
+  "description": "Order Wors, Steak, Pap & Slushy in Duduza",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#FFC400",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

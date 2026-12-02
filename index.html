@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ka Gogo's Home Kitchen - Duduza</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFC400">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ka Gogo's">
+<link rel="apple-touch-icon" href="https://i.ibb.co/tMZhhZn0/40ed627e-73b4-6067-1f6f-b6ed6ab9a1b7.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+.app{max-width:480px;margin:auto;background:#111;min-height:100vh;padding-bottom:90px;overflow:hidden;padding-top:150px}
+.fixed-top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:200;background:#000}
+.top{background:#FFC400;color:#000;text-align:center;padding:7px;font-weight:900;font-size:12px}
+.header{background:#000;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #FFC400}
+.header b{font-size:16px;line-height:1.1;display:block;color:#FFC400}
+.header small{font-size:11px;color:#fff}
+.header span.open{background:#25D366;color:#fff;font-size:11px;font-weight:900;padding:6px 10px;border-radius:20px}
+.logo-top{width:48px;height:48px;border-radius:50%;border:2px solid #FFC400;object-fit:cover;background:#fff;flex-shrink:0;box-shadow:0 0 10px rgba(255,196,0,0.6)}
+.logo-footer{width:60px;height:60px;border-radius:50%;border:3px solid #FFC400;object-fit:cover;background:#fff;display:block;margin:0 auto 8px;box-shadow:0 0 15px rgba(255,196,0,0.6)}
+.cart{margin-left:auto;background:transparent;color:#fff;font-weight:900;padding:6px 10px;border-radius:20px;font-size:13px;position:relative;cursor:pointer;border:1px solid #fff}
+.cart b{background:#fff;color:#000;border-radius:50%;padding:2px 6px;font-size:11px;margin-left:4px;display:inline-block;min-width:20px;text-align:center}
+.sound-btn{background:#fff;border:none;font-size:16px;padding:6px 8px;border-radius:50%;cursor:pointer}
+.download-btn{background:#FFC400;color:#000;border:none;font-weight:900;padding:8px 12px;border-radius:20px;font-size:12px;cursor:pointer;animation:blink 1s infinite}
+.fixed-hero{background:linear-gradient(180deg,#2a1e00,#000);text-align:center;padding:8px 16px 10px}
+.fixed-hero h1{font-size:30px;color:#FFC400;line-height:1}
+.fixed-hero h1 span{color:#fff;font-size:20px;display:block}
+.hero{text-align:center;padding:16px;background:linear-gradient(180deg,#2a1e00,#000)}
+.hero p{margin-top:8px;font-weight:bold;font-size:13px}
+.badge{background:#FFC400;color:#000;display:inline-block;padding:8px 18px;border-radius:50px;font-weight:900;margin:12px 0;font-size:13px;animation:moveLR 3s ease-in-out infinite alternate;white-space:nowrap}
+@keyframes moveLR{0%{transform:translateX(-25px)}100%{transform:translateX(25px)}}
+.section{padding:10px 16px}
+.section h2{color:#FFC400;text-align:center;font-size:24px;margin:14px 0 5px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.line{width:80px;height:3px;background:#FFC400;margin:0 auto 15px;border-radius:10px}
+.card{background:#fff;color:#000;border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;border-left:6px solid #FFC400;box-shadow:0 8px 20px rgba(255,196,0,0.25);animation:floatCard 3s ease-in-out infinite}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.card b{font-size:17px;display:block}
+.card small{font-size:12px;color:#555}
+.price{background:#FFC400;color:#000;font-weight:900;padding:8px 12px;border-radius:10px;font-size:18px;white-space:nowrap;text-align:center;cursor:pointer}
+.price small{font-size:11px;display:block}
+.shake{animation:shake 0.4s !important}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.fly-price{position:fixed;z-index:999;background:#FFC400;color:#000;font-weight:900;padding:8px 12px;border-radius:10px;font-size:18px;pointer-events:none;transition:all 0.6s ease-in}
+.popular{background:#FFF3CD;border:2px solid #FFC400}
+.cat{background:#FFC400;color:#000;text-align:center;padding:8px;border-radius:10px;font-weight:900;margin:18px 0 5px;font-size:16px;animation:blink 1s infinite}
+.info{background:#FFC400;color:#000;border-radius:14px;padding:16px;margin:12px 16px;text-align:center;font-size:14px;line-height:1.6;font-weight:bold}
+.qrbox{background:#fff;color:#000;border-radius:14px;padding:18px;margin:12px 16px;text-align:center}
+.qrbox img{width:180px;height:180px;border:4px solid #FFC400;border-radius:12px}
+.order{background:#fff;color:#000;padding:20px 16px;text-align:center;margin:15px 0 0;border-radius:18px 18px 0 0}
+input,select,textarea{width:100%;max-width:450px;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #ddd;font-size:16px;outline:none}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:14px 22px;border-radius:50px;text-decoration:none;font-weight:900;margin:8px 4px;font-size:15px;border:none;cursor:pointer}
+.btn-call{background:#000;color:#FFC400}
+.btn-black{background:#000;color:#FFC400}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#000;border-top:2px solid #FFC400;display:flex;padding:10px 5px;z-index:99}
+.bottom-nav a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:11px;font-weight:bold}
+.bottom-nav a span{display:block;font-size:22px;margin-bottom:2px}
+.bottom-nav a span img{width:24px;height:24px}
+.bottom-nav a.active{color:#FFC400}
+footer{text-align:center;padding:14px;font-size:11px;color:#FFC400}
+.review{background:#fff;color:#000;border-radius:14px;padding:14px;margin:10px 0;border-left:6px solid #FFC400}
+.review .stars{color:#FFC400}
+.review p{font-size:13px;color:#333;margin-top:4px}
+.review small{color:#888;font-size:11px}
+.review-form{background:#fff;color:#000;border-radius:14px;padding:16px;margin:12px 0}
+.star-picker{display:flex;justify-content:center;gap:6px;font-size:32px;cursor:pointer;margin:8px 0}
+.star-picker span{opacity:0.3}
+.star-picker span.active{opacity:1}
+.cart-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:999;display:none;align-items:flex-end;justify-content:center}
+.cart-overlay.show{display:flex}
+.cart-sheet{background:#fff;color:#000;width:100%;max-width:480px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;padding-bottom:100px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:#f5f5f5;font-weight:900;cursor:pointer}
+.qty button.plus{background:#FFC400}
+.qty span{font-weight:900;min-width:20px;text-align:center}
+.remove{color:red;font-size:12px;background:none;border:none;cursor:pointer;text-decoration:underline}
+.cart-total{font-size:18px;font-weight:900;display:flex;justify-content:space-between;margin:14px 0}
+.delivery-note{background:#FFF3CD;padding:10px;border-radius:10px;font-size:13px;margin:10px 0}
+.area-box{background:#fff;color:#000;border-radius:14px;padding:14px;margin:10px 16px}
+.area-box span{display:inline-block;background:#f2f2f2;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px}
+.pay-box{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.pay-box span{background:#000;color:#FFC400;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:900}
+.success-msg{background:#25D366;color:#fff;padding:10px;border-radius:10px;text-align:center;font-weight:900;font-size:13px;display:none;margin:10px 0}
+.install-banner{background:#FFC400;color:#000;border-radius:14px;padding:14px;margin:12px 16px;text-align:center;display:none}
+.install-banner button{background:#000;color:#FFC400;border:none;padding:12px 20px;border-radius:50px;font-weight:900;cursor:pointer;margin-top:6px}
+.ios-popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;display:none;align-items:flex-end;justify-content:center}
+.ios-popup.show{display:flex}
+.ios-card{background:#fff;color:#000;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px;padding-bottom:40px;text-align:center;animation:slideUp 0.3s}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ios-card h3{font-size:20px;margin-bottom:8px}
+.ios-step{display:flex;align-items:center;gap:12px;background:#f5f5f5;border-radius:12px;padding:12px;margin:8px 0;text-align:left}
+.ios-step span.num{background:#FFC400;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.ios-step p{font-size:14px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="fixed-top" id="top">
+<div class="top">⭐ SIT IN AVAILABLE | TAKE AWAY AVAILABLE ⭐</div>
+<div class="header">
+<img src="https://i.ibb.co/tMZhhZn0/40ed627e-73b4-6067-1f6f-b6ed6ab9a1b7.jpg" class="logo-top" alt="Ka Gogo's Logo">
+<div><b>KA GOGO'S</b><small>HOME KITCHEN • Est. 2026</small></div>
+<button class="download-btn" id="downloadBtnTop">⬇️ App</button><button class="sound-btn" id="soundBtn">🔊</button><div class="cart" id="cartBtn">🛒 Cart <b id="cartCount">0</b> • <span id="cartTotalTop">R0</span></div><span class="open">● OPEN</span></div>
+<div class="fixed-hero"><h1>KA GOGO'S <span>Home Kitchen</span></h1></div>
+</div>
+<div class="app">
+<div class="install-banner" id="installBanner"><b>📱 Download Ka Gogo's App!</b><p>Tap below to add it to your Home Screen — order faster!</p><button onclick="installApp()">⬇️ DOWNLOAD APP NOW</button><p style="font-size:11px;margin-top:6px">iPhone: Tap DOWNLOAD → Share Sheet opens → Tap "Add to Home Screen"</p></div>
+<div class="hero">
+<p>🔥 Wors • Steak • Chicken • Pap & Salads 🔥</p><div class="badge">📍 995 Khumalo Street, Duduza, Nigel</div><p>🚚 Delivery Available - R20 Fee</p><button class="btn" style="background:#FFC400;color:#000" onclick="installApp()">⬇️ DOWNLOAD APP TO HOME SCREEN</button><p style="font-size:11px;color:#aaa">Free • No Play Store needed • 1 tap</p></div>
+<div class="section" id="menu"><h2>MAIN MENU</h2><div class="line"></div><p style="text-align:center;font-size:12px;color:#FFC400">👆 Tap a price — TUUU!</p>
+<div class="card" data-name="Single Plate (Wors OR Steak)" data-price="50"><div><b>Single Plate</b><small>Wors OR Steak + Pap & Salads</small></div><div class="price">R50<small>Plate</small></div></div>
+<div class="card" data-name="Single Plate (Wors & Steak)" data-price="100"><div><b>Single Plate</b><small>Wors & Steak + Pap & Salads</small></div><div class="price">R100<small>Plate</small></div></div>
+<div class="card popular" data-name="COUPLE COMBO" data-price="150"><div><b>⭐ COUPLE COMBO</b><small>Wors & Steak + Pap + 4 Wings & Salads</small></div><div class="price">R150<small>Plate</small></div></div>
+<div class="card" data-name="Friendly Combo" data-price="200"><div><b>Friendly Combo</b><small>Wors + Steak + 8 Wings + Pap & Salads</small></div><div class="price">R200-R250<small>Tray</small></div></div>
+<div class="card" data-name="Family Combo" data-price="300"><div><b>Family Combo</b><small>Wors or Steak + 12 Wings + Pap & Salads + 2L Coke</small></div><div class="price">R300<small>Tray</small></div></div>
+<div class="card" data-name="Squad Combo" data-price="400"><div><b>Squad Combo</b><small>Wors & Steak + 16 Wings + Pap & Salads + Any 2L Cooldrink</small></div><div class="price">R400<small>Tray</small></div></div>
+<div class="cat">🍗 CHICKEN & ROLLS</div>
+<div class="card" data-name="Wors Roll" data-price="25"><div><b>Wors Roll</b></div><div class="price">R25</div></div>
+<div class="card" data-name="Half Chicken" data-price="60"><div><b>Half Chicken</b></div><div class="price">R60</div></div>
+<div class="card" data-name="Full Chicken" data-price="120"><div><b>Full Chicken</b></div><div class="price">R120</div></div>
+<div class="cat">🍦 COZY MENU - ICE CREAM</div>
+<div class="card" data-name="Milky Pie Ice Cream" data-price="10"><div><b>Milky Pie Ice Cream</b></div><div class="price">R10</div></div>
+<div class="card" data-name="Snow Pie Ice Cream" data-price="10"><div><b>Snow Pie Ice Cream</b></div><div class="price">R10</div></div>
+<div class="card" data-name="Ice Cream Cup" data-price="10"><div><b>Ice Cream Cup</b></div><div class="price">R10</div></div>
+<div class="card" data-name="Cone Ice Cream" data-price="5"><div><b>Cone Ice Cream</b></div><div class="price">R5</div></div>
+<div class="cat">🥤 BANQOBILE'S SLUSHY</div>
+<div class="card" data-name="Slushy Small" data-price="10"><div><b>Slushy - Small Cup</b></div><div class="price">R10</div></div>
+<div class="card" data-name="Slushy Big" data-price="20"><div><b>Slushy - Big Cup</b></div><div class="price">R20</div></div>
+<div class="cat">🧊 ICE PACKET</div>
+<div class="card" data-name="Ice 2KG" data-price="20"><div><b>2KG Ice Packet</b></div><div class="price">R20</div></div>
+<div class="card" data-name="Ice 3KG" data-price="40"><div><b>3KG Ice Packet</b></div><div class="price">R40</div></div>
+</div>
+<div class="area-box"><h3>📍 DELIVERY AREA - R20 Fee</h3><span>📍 Duduza</span><span>📍 Nigel</span><span>📍 Jameson Park</span><span>📍 Dunnottar</span><span>📍 Alra Park</span><span>📍 Tsakane</span><span>📍 Kwa-Thema</span><p style="font-size:13px;margin-top:10px">🚚 Delivery R20 - Free over R300 • ⏱️ 30-45 mins</p></div>
+<div class="section"><h2>HOW TO PAY</h2><div class="line"></div><div style="background:#fff;color:#000;border-radius:14px;padding:16px;text-align:center"><div class="pay-box"><span>💵 CASH</span><span>🏦 EFT</span><span>📱 CAPITEC PAY</span></div><p style="font-size:13px">Pay on delivery or collection. For EFT, send proof on WhatsApp.</p></div></div>
+<div class="section" id="reviews"><h2>⭐ HAPPY CUSTOMERS</h2><div class="line"></div><p style="text-align:center;font-size:13px;color:#FFC400">Live Reviews - <span id="reviewCount">3</span> • <span id="avgStars">⭐ 5.0</span></p><div id="reviewsList"></div><div class="review-form"><h3 style="text-align:center">✍️ Leave Your Review</h3><div class="success-msg" id="reviewSuccess">✅ Thank you! Your review is now LIVE!</div><input id="revName" placeholder="Your Name"><div style="text-align:center;font-size:13px">Tap stars to rate:</div><div class="star-picker" id="starPicker"><span data-star="1">⭐</span><span data-star="2">⭐</span><span data-star="3">⭐</span><span data-star="4">⭐</span><span data-star="5" class="active">⭐</span></div><textarea id="revText" placeholder="How was the food?..." rows="3"></textarea><button class="btn" style="width:100%" onclick="postReview()">⭐ Post My Review</button></div></div>
+<div class="info">📍 995 KHUMALO STREET<br>DUDUZA, NIGEL<br><span>🚚 Delivery R20 | 🏠 Sit In | 🛍️ Take Away</span></div>
+<div class="qrbox"><h3>📷 SCAN TO ORDER</h3><p>Point your camera at this code to WhatsApp us</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=000000&bgcolor=FFFFFF&data=https://wa.me/27717118481?text=Hi%20Ka%20Gogo's,%20I%20want%20to%20order"><p style="margin-top:10px;font-weight:900">WhatsApp: 071 711 8481</p><button class="btn" style="background:#FFC400;color:#000" onclick="installApp()">⬇️ DOWNLOAD APP</button></div>
+<div class="order" id="order"><h2>ORDER NOW!</h2><form onsubmit="orderWhatsApp(event)"><input id="name" placeholder="Your Name" required><input id="address" placeholder="Your Delivery Address"><select id="item"><option>Use My Cart (Recommended)</option><option>Single Plate - R50</option><option>Couple Combo - R150</option><option>Family Combo - R300</option><option>Squad Combo - R400</option></select><select id="delivery"><option>Take Away / Sit In</option><option>Delivery - Duduza - R20</option><option>Delivery - Nigel - R20</option><option>Delivery - Tsakane - R20</option></select><select id="payment"><option>Pay with: Cash</option><option>Pay with: EFT</option><option>Pay with: Capitec Pay</option></select><textarea id="msg" placeholder="Any extra?..."></textarea><br><button class="btn" type="submit">Send Order on WhatsApp</button><br><a class="btn btn-call" href="tel:0717118481">📞 Call 071 711 8481</a></form></div>
+<footer>
+<img src="https://i.ibb.co/tMZhhZn0/40ed627e-73b4-6067-1f6f-b6ed6ab9a1b7.jpg" class="logo-footer" alt="Ka Gogo's Logo">
+© 2026 KA GOGO'S HOME KITCHEN<br>995 Khumalo Street, Duduza, Nigel<br><span style="font-size:10px">Made with ❤️ in Duduza</span>
+</footer>
+</div>
+<div class="cart-overlay" id="cartOverlay"><div class="cart-sheet"><h2 style="text-align:center">🛒 Your Cart</h2><div id="cartItems"></div><div class="delivery-note">Delivery: R20 (Free over R300)</div><div class="cart-total"><span>Total:</span><span id="cartTotal">R0</span></div><div class="cart-total" style="font-size:14px;color:#555"><span>Items:</span><span id="cartQty">0</span></div><button class="btn" style="width:100%" onclick="checkoutCart()">✅ Send Cart on WhatsApp</button><button class="btn btn-black" style="width:100%" onclick="closeCart()">Close Cart</button><button style="background:none;border:none;color:red;width:100%;margin-top:8px;cursor:pointer" onclick="clearCart()">Clear Cart</button></div></div>
+<div class="ios-popup" id="iosPopup"><div class="ios-card"><h3>📱 Add Ka Gogo's To Home Screen</h3><p style="font-size:13px;color:#555">2 quick taps — takes 5 seconds!</p><div class="ios-step"><span class="num">1</span><p><b>Tap the Share button</b> ⬆️ at the bottom of your Safari (the square with arrow up)</p></div><div class="ios-step"><span class="num">2</span><p>Scroll down and tap <b>"Add to Home Screen"</b> then tap <b>"Add"</b></p></div><div class="ios-step"><span class="num">3</span><p>Done! 🎉 Look for <b>Ka Gogo's icon</b> on your Home Screen</p></div><button class="btn" style="width:100%;background:#000;color:#FFC400" onclick="openShareSheet()">⬆️ OPEN SHARE SHEET FOR ME</button><button class="btn btn-black" style="width:100%;background:#eee;color:#000" onclick="closeIosPopup()">Got It, I'll Do It</button></div></div>
+<div class="bottom-nav"><a href="#top" class="active"><span>🏠</span>Home</a><a href="#menu"><span>🍽️</span>Menu</a><a href="#order"><span>🛒</span>Order</a><a href="https://wa.me/27717118481?text=Hi%20Ka%20Gogo's,%20I%20want%20to%20order" target="_blank"><span><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></span>WhatsApp</a></div>
+<script>
+var deferredPrompt=null;
+var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+var isInstalled=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; document.getElementById('installBanner').style.display='block'; });
+function installApp(){
+if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(function(c){ if(c.outcome==='accepted'){ document.getElementById('installBanner').style.display='none'; } deferredPrompt=null; }); }
+else if(isIOS){ document.getElementById('iosPopup').classList.add('show'); openShareSheet(); }
+else if(isInstalled){ alert('✅ Already installed! Check your Home Screen for Ka Gogo\'s icon.'); }
+else { document.getElementById('installBanner').style.display='block'; alert('Android: Tap 3 dots ⋮ on top right → Add to Home Screen / Install App → Add'); }
+}
+function closeIosPopup(){ document.getElementById('iosPopup').classList.remove('show'); }
+function openShareSheet(){ if(navigator.share){ navigator.share({title:"Ka Gogo's Home Kitchen",text:"Download Ka Gogo's App - Order Wors, Steak, Pap & Slushy in Duduza!",url:window.location.href}).then(function(){ closeIosPopup(); }).catch(function(){}); } }
+document.getElementById('iosPopup').addEventListener('click',function(e){ if(e.target===this) closeIosPopup(); });
+document.getElementById('downloadBtnTop').addEventListener('click',installApp);
+setTimeout(function(){ if(!isInstalled){ document.getElementById('installBanner').style.display='block'; } },3000);
+window.addEventListener('appinstalled',function(){ document.getElementById('installBanner').style.display='none'; alert('🎉 Ka Gogo\'s is now on your Home Screen!'); });
+var defaultReviews=[{name:"Thando M. - Duduza",stars:5,text:"Best pap in Duduza! Couple Combo is too much!",date:"Just now"},{name:"Naledi K. - Nigel",stars:5,text:"Family Combo was hot and fast delivery!",date:"Just now"},{name:"Sipho D. - Tsakane",stars:5,text:"Slushy + Wors Roll = perfect!",date:"Just now"}];
+var selectedStars=5;
+document.querySelectorAll('#starPicker span').forEach(function(s){ s.addEventListener('click',function(){ selectedStars=parseInt(s.getAttribute('data-star')); document.querySelectorAll('#starPicker span').forEach(function(x){ x.classList.toggle('active', parseInt(x.getAttribute('data-star'))<=selectedStars); }); }); });
+function getReviews(){ try{ var s=localStorage.getItem('kagogo_reviews'); if(s) return JSON.parse(s); }catch(e){} return defaultReviews; }
+function saveReviews(l){ try{ localStorage.setItem('kagogo_reviews', JSON.stringify(l)); }catch(e){} }
+function renderReviews(){ var list=getReviews(); var box=document.getElementById('reviewsList'); var h=''; list.forEach(function(r){ h+='<div class="review"><b>'+r.name+'</b><div class="stars">'+'⭐'.repeat(r.stars)+'</div><p>'+r.text+'</p><small>'+r.date+'</small></div>'; }); box.innerHTML=h; var t=0; list.forEach(function(r){ t+=r.stars; }); document.getElementById('reviewCount').textContent=list.length; document.getElementById('avgStars').textContent='⭐ '+(list.length?(t/list.length).toFixed(1):'5.0'); }
+function postReview(){ var n=document.getElementById('revName').value.trim(); var tx=document.getElementById('revText').value.trim(); if(!n||!tx){ alert('Please type name and review'); return; } var l=getReviews(); l.unshift({name:n,stars:selectedStars,text:tx,date:new Date().toLocaleString()}); saveReviews(l); renderReviews(); document.getElementById('revName').value=''; document.getElementById('revText').value=''; var m=document.getElementById('reviewSuccess'); m.style.display='block'; setTimeout(function(){ m.style.display='none'; },3000); playTuu(); }
+renderReviews();
+var cart={}; var soundOn=true; var audioCtx=null;
+function unlockSound(){ try{ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();} if(audioCtx.state==='suspended'){audioCtx.resume();} }catch(e){} }
+document.getElementById('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; if(soundOn){unlockSound(); playTuu();} });
+function playTuu(){ if(!soundOn) return; unlockSound(); try{ var t=audioCtx.currentTime; var o=audioCtx.createOscillator(); var o2=audioCtx.createOscillator(); var g=audioCtx.createGain(); o.type='sine'; o.frequency.setValueAtTime(220,t); o.frequency.setValueAtTime(180,t+0.3); o2.type='sine'; o2.frequency.setValueAtTime(110,t); o2.frequency.setValueAtTime(90,t+0.3); var g2=audioCtx.createGain(); g2.gain.setValueAtTime(0.2,t); g2.gain.exponentialRampToValueAtTime(0.001,t+0.55); o2.connect(g2); g2.connect(audioCtx.destination); o2.start(t); o2.stop(t+0.55); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.5,t+0.05); g.gain.exponentialRampToValueAtTime(0.001,t+0.55); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.55); }catch(e){} }
+function getTotal(){ var total=0,qty=0; for(var k in cart){ total+=cart[k].price*cart[k].qty; qty+=cart[k].qty; } return {total:total,qty:qty}; }
+function updateCartUI(){ var r=getTotal(); document.getElementById('cartCount').textContent=r.qty; document.getElementById('cartTotalTop').textContent='R'+r.total; document.getElementById('cartTotal').textContent='R'+r.total; document.getElementById('cartQty').textContent=r.qty; var box=document.getElementById('cartItems'); if(r.qty===0){ box.innerHTML='<p style="text-align:center;padding:20px;color:#777">Cart is empty.</p>'; return; } var html=''; for(var k in cart){ var it=cart[k]; html+='<div class="cart-item"><div><b>'+k+'</b><small>R'+it.price+' x '+it.qty+' = R'+(it.price*it.qty)+'</small><br><button class="remove" onclick="removeItem(\''+k.replace(/'/g,"\\'")+'\')">Remove</button></div><div class="qty"><button onclick="changeQty(\''+k.replace(/'/g,"\\'")+'\',-1)">-</button><span>'+it.qty+'</span><button class="plus" onclick="changeQty(\''+k.replace(/'/g,"\\'")+'\',1)">+</button></div></div>'; } box.innerHTML=html; }
+function changeQty(n,d){ if(!cart[n]) return; cart[n].qty+=d; if(cart[n].qty<=0) delete cart[n]; updateCartUI(); }
+function removeItem(n){ delete cart[n]; updateCartUI(); }
+function clearCart(){ cart={}; updateCartUI(); }
+function openCart(){ updateCartUI(); document.getElementById('cartOverlay').classList.add('show'); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('show'); }
+document.getElementById('cartOverlay').addEventListener('click',function(e){ if(e.target===this) closeCart(); });
+document.querySelectorAll('.price').forEach(function(price){ price.addEventListener('click',function(){ playTuu(); var card=price.closest('.card'); var name=card.getAttribute('data-name'); var p=parseInt(card.getAttribute('data-price')); if(!cart[name]) cart[name]={price:p,qty:0}; cart[name].qty++; updateCartUI(); price.classList.remove('shake'); void price.offsetWidth; price.classList.add('shake'); var rect=price.getBoundingClientRect(); var ce=document.getElementById('cartBtn').getBoundingClientRect(); var fly=document.createElement('div'); fly.className='fly-price'; fly.textContent=price.textContent; fly.style.left=rect.left+'px'; fly.style.top=rect.top+'px'; document.body.appendChild(fly); setTimeout(function(){ fly.style.left=(ce.left+10)+'px'; fly.style.top=(ce.top+5)+'px'; fly.style.transform='scale(0.2)'; fly.style.opacity='0.2'; },20); setTimeout(function(){ fly.remove(); },650); }); });
+document.getElementById('cartBtn').addEventListener('click',openCart);
+function cartText(){ var r=getTotal(); if(r.qty===0) return "No items"; var l=[]; for(var k in cart){ l.push(cart[k].qty+"x "+k+" - R"+(cart[k].price*cart[k].qty)); } return l.join("\n")+"\nTOTAL: R"+r.total; }
+function checkoutCart(){ if(getTotal().qty===0){ alert('Cart empty'); return; } window.location.href="https://wa.me/27717118481?text="+encodeURIComponent("Hi Ka Gogo's! I want to order:\n\n"+cartText()); }
+function orderWhatsApp(e){ e.preventDefault(); var n=document.getElementById('name').value; var a=document.getElementById('address').value; var it=document.getElementById('item').value; var d=document.getElementById('delivery').value; var p=document.getElementById('payment').value; var m=document.getElementById('msg').value; var o=(it==="Use My Cart (Recommended)")?cartText():it; window.location.href="https://wa.me/27717118481?text="+encodeURIComponent("Hi Ka Gogo's!\nName: "+n+"\nAddress: "+a+"\nOrder:\n"+o+"\nType: "+d+"\nPayment: "+p+"\nMessage: "+m); }
+document.querySelectorAll('.bottom-nav a').forEach(a=>{a.addEventListener('click',()=>{document.querySelectorAll('.bottom-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')})});
+updateCartUI();
+</script>
+</body>
+</html>
